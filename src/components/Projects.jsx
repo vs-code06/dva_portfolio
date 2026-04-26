@@ -1,4 +1,6 @@
-import { ExternalLink, Code, Database, ArrowRight, BarChart3, CheckCircle2, AlertCircle, LineChart, PieChart } from "lucide-react";
+import { ExternalLink, Code, Database, ArrowRight, BarChart3, CheckCircle2, AlertCircle, TrendingUp } from "lucide-react";
+import Dashboard1 from "../assets/Dashboard_1.jpeg";
+import Dashboard2 from "../assets/Dashboard_2.jpeg";
 
 const caseStudies = [
   {
@@ -22,7 +24,7 @@ const caseStudies = [
     kpis: ["Sale_Price_Capped", "Price_Per_SqFt", "Verified_Living_Space", "Agency_Efficiency"],
     tableauLink: "https://public.tableau.com/app/profile/anant.jain2510/viz/DVA_capstone_tableau/Dashboard1",
     repoLink: "https://github.com/anantjain-afk/SectionD_G8_US_Real_Estate_Analysis",
-    images: ["/src/assets/Dashboard_1.jpeg", "/src/assets/Dashboard_2.jpeg"]
+    images: [Dashboard1, Dashboard2]
   }
 ];
 
@@ -30,7 +32,6 @@ export function Projects() {
   return (
     <section id="projects" className="py-32 relative bg-base-950 overflow-hidden">
       
-      {/* Cinematic Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-accent-500/5 rounded-full blur-[160px] pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -61,7 +62,7 @@ export function Projects() {
                 <div className="lg:col-span-4 space-y-8 overflow-hidden">
                   <div className="flex gap-4 overflow-x-auto pb-4 snap-x scrollbar-hide">
                     {caseStudy.images.map((img, i) => (
-                      <div key={i} className="min-w-[100%] snap-center bento-surface rounded-3xl overflow-hidden border border-white/5 bg-base-900/40 p-1 group/img">
+                      <div key={i} className="min-w-[100%] snap-center bento-surface rounded-3xl overflow-hidden border border-white/5 bg-base-900/40 p-1 group/img relative">
                         <img src={img} alt={`${caseStudy.title} ${i+1}`} className="w-full aspect-[4/3] object-cover rounded-2xl opacity-80 group-hover/img:opacity-100 transition-opacity duration-700" />
                         <div className="absolute bottom-4 left-4 bg-base-950/80 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10 text-[10px] font-mono text-accent-500 uppercase">
                            SLIDE_0{i+1}
@@ -197,26 +198,5 @@ export function Projects() {
 
       </div>
     </section>
-  );
-}
-
-// Missing icon import helper
-function TrendingUp(props) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-      <polyline points="16 7 22 7 22 13" />
-    </svg>
   );
 }

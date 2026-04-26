@@ -1,4 +1,5 @@
 import { User, MapPin, Briefcase, GraduationCap, Terminal, Activity, Zap, Search } from "lucide-react";
+import IdentityImage from "../assets/about_identity.png";
 
 export function About() {
   return (
