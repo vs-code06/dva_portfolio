@@ -1,144 +1,209 @@
-import { ExternalLink, Code, FolderGit2, ArrowRight, BarChart3, Database, TrendingUp, Cpu } from "lucide-react";
+import { ExternalLink, Code, Database, ArrowRight, BarChart3, CheckCircle2, AlertCircle, LineChart, PieChart } from "lucide-react";
 
-const projects = [
+const caseStudies = [
   {
-    id: "ANL_01",
-    title: "Global Supply Chain Optimizer",
-    metric: "12% OPEX Reduction",
-    tools: ["Python", "Pandas", "Tableau"],
-    summary: "Re-engineered global inventory distribution using time-series forecasting and linear programming.",
-    insight: "Centralizing EU hubs reduced transit latency by 24h.",
-    color: "cyan"
-  },
-  {
-    id: "PRD_02",
-    title: "Real Estate Valuation Engine",
-    metric: "94.8% MAPE",
-    tools: ["Scikit-Learn", "PostgreSQL"],
-    summary: "Built a Gradient Boosting model to estimate market values for 500k+ urban residential assets.",
-    insight: "Public transit proximity is a stronger price driver than age.",
-    color: "purple"
-  },
-  {
-    id: "RTN_03",
-    title: "Churn Intelligence Platform",
-    metric: "-18% Attrition",
-    tools: ["SQL", "Excel", "Statistical Analysis"],
-    summary: "Identified high-risk customer segments using K-means clustering and survival analysis.",
-    insight: "Automated 'Heads-up' alerts saved $1.2M in annual recurring revenue.",
-    color: "emerald"
+    id: "CASE_01",
+    title: "US Real Estate Pipeline & Market Intelligence",
+    client: "Zillow-Scale Property Analysis",
+    problem: "Transforming 600,000+ rows of raw, fragmented Zillow listings into a high-integrity, analytical-ready dataset for strategic market forecasting.",
+    scope: "600k Raw Rows | 28 Raw Columns | 59,581 Final Verified Residential Records",
+    pipeline: [
+      { step: "Extraction", detail: "Randomized 80k sample profiling with 0.1% sampling error margin." },
+      { step: "Transformation", detail: "Hierarchical imputation (Tier 1-3) using median-ratio fallback logic." },
+      { step: "Validation", detail: "Post-audit for 0 nulls, 0 infinities, and 0 invalid zeros across 19 columns." }
+    ],
+    insights: [
+      "Recovered 15% of unusable data through tiered imputation of Living Space and Bedrooms.",
+      "Identified 99th percentile price capping as critical to prevent $1.2B market valuation skew.",
+      "Restored 12,000+ geographic data points via Regex-based address string recovery.",
+      "Derived Price_Per_SqFt as the primary high-integrity density metric for regional comparison."
+    ],
+    kpis: ["Sale_Price_Capped", "Price_Per_SqFt", "Verified_Living_Space", "Agency_Efficiency"],
+    tableauLink: "https://public.tableau.com/app/profile/anant.jain2510/viz/DVA_capstone_tableau/Dashboard1",
+    repoLink: "https://github.com/anantjain-afk/SectionD_G8_US_Real_Estate_Analysis",
+    images: ["/src/assets/Dashboard_1.jpeg", "/src/assets/Dashboard_2.jpeg"]
   }
 ];
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 relative bg-slate-50 dark:bg-base-950 overflow-hidden">
+    <section id="projects" className="py-24 relative bg-base-950 overflow-hidden">
       
-      {/* Background Pipeline Decor */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-white/5 hidden lg:block -translate-x-1/2" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="mb-24 text-center lg:text-left flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div>
-            <div className="flex items-center justify-center lg:justify-start gap-2 mb-4 text-accent-600 dark:text-accent-500 font-mono text-xs uppercase tracking-widest">
-              <FolderGit2 size={14} /> <span>Repository_Stream // active</span>
-            </div>
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 dark:text-white uppercase">
-              Selected <span className="text-accent-600 dark:text-accent-500">Output</span>
-            </h2>
+        <div className="mb-20">
+          <div className="flex items-center gap-2 mb-4 text-accent-500 font-mono text-[10px] uppercase tracking-[0.3em]">
+            <Database size={12} /> <span>OUTPUT_MANIFEST // CASE_STUDIES</span>
           </div>
-          <p className="text-slate-800 dark:text-base-100 font-mono text-sm max-w-sm lg:text-right">
-            [!] Visualizing raw data transformations into actionable business intelligence.
+          <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-6">
+            Case <span className="text-accent-500">Studies.</span>
+          </h2>
+          <p className="text-base-300 max-w-2xl text-lg font-light">
+            End-to-end data narratives: From raw ingestion and complex transformation to executive-level insights and BI dashboards.
           </p>
         </div>
 
         <div className="space-y-32">
-          {projects.map((project, index) => (
-            <div key={project.id} className="relative group">
+          {caseStudies.map((caseStudy) => (
+            <div key={caseStudy.id} className="group relative">
               
-              {/* Project ID Marker (Timeline Node) */}
-              <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-0 w-12 h-12 rounded-full bg-slate-50 dark:bg-base-950 border border-slate-200 dark:border-white/10 items-center justify-center z-20 group-hover:border-accent-500 group-hover:scale-110 transition-all duration-500">
-                <Cpu size={18} className="text-slate-400 dark:text-base-400 group-hover:text-accent-500" />
-              </div>
-
-              <div className={`flex flex-col lg:flex-row gap-12 lg:gap-24 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 
-                {/* Visual / Branding Side */}
-                <div className="lg:w-1/2 space-y-6">
-                  <div className="relative aspect-video rounded-2xl overflow-hidden bento-surface border border-slate-200 dark:border-white/5 group-hover:border-accent-500/30 transition-all duration-500">
-                    <div className={`absolute inset-0 bg-gradient-to-br from-${project.color}-500/20 to-transparent opacity-60`} />
-                    
-                    {/* Simulated "Data Grid" Visual */}
-                    <div className="absolute inset-0 p-8 flex flex-col justify-between">
-                       <div className="flex justify-between items-start">
-                          <BarChart3 size={32} className={`text-${project.color}-500/40`} />
-                          <div className="font-mono text-[10px] text-slate-400 dark:text-base-400 uppercase tracking-tighter">
-                            Process_ID: {project.id} <br/>
-                            Status: SUCCESS
-                          </div>
-                       </div>
-                       <div className="text-4xl md:text-6xl font-black text-slate-900/5 dark:text-white/5 uppercase select-none">
-                          {project.metric}
-                       </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {project.tools.map((tool) => (
-                      <span key={tool} className="px-4 py-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full font-mono text-[10px] text-slate-500 dark:text-base-400 uppercase">
-                        {tool}
-                      </span>
+                {/* Left: Case Study Visuals */}
+                <div className="lg:col-span-4 space-y-8 overflow-hidden">
+                  <div className="flex gap-4 overflow-x-auto pb-4 snap-x scrollbar-hide">
+                    {caseStudy.images.map((img, i) => (
+                      <div key={i} className="min-w-[100%] snap-center bento-surface rounded-3xl overflow-hidden border border-white/5 bg-base-900/40 p-1 group/img">
+                        <img src={img} alt={`${caseStudy.title} ${i+1}`} className="w-full aspect-[4/3] object-cover rounded-2xl opacity-80 group-hover/img:opacity-100 transition-opacity duration-700" />
+                        <div className="absolute bottom-4 left-4 bg-base-950/80 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10 text-[10px] font-mono text-accent-500 uppercase">
+                           SLIDE_0{i+1}
+                        </div>
+                      </div>
                     ))}
                   </div>
+                  <div className="flex justify-center gap-2">
+                     {caseStudy.images.map((_, i) => (
+                       <div key={i} className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                     ))}
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 text-accent-500 font-mono text-[10px] uppercase tracking-widest">
+                       <BarChart3 size={14} /> <span>KPI_FRAMEWORK</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                       {caseStudy.kpis.map(kpi => (
+                         <span key={kpi} className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white uppercase tracking-wider">
+                           {kpi}
+                         </span>
+                       ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-3">
+                     <a href={caseStudy.tableauLink} className="flex items-center justify-between p-4 rounded-2xl bg-accent-500 text-black font-bold hover:bg-accent-400 transition-colors shadow-lg shadow-accent-500/20">
+                        VIEW_BI_DASHBOARD <ExternalLink size={18} />
+                     </a>
+                     <a href={caseStudy.repoLink} className="flex items-center justify-between p-4 bento-surface rounded-2xl border border-white/10 text-white hover:bg-white/5 transition-colors">
+                        SOURCE_REPOSITORY <Code size={18} />
+                     </a>
+                  </div>
                 </div>
 
-                {/* Content Side */}
-                <div className="lg:w-1/2 flex flex-col justify-center">
-                   <div className="mb-2">
-                      <span className="font-mono text-xs text-accent-600 dark:text-accent-500 font-bold uppercase tracking-widest">{project.metric}</span>
-                   </div>
-                   <h3 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 uppercase tracking-tight group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">
-                     {project.title}
-                   </h3>
-                   <p className="text-slate-800 dark:text-base-100 text-lg mb-8 font-light leading-relaxed">
-                     {project.summary}
-                   </p>
+                {/* Right: Technical Deep Dive */}
+                <div className="lg:col-span-8 space-y-10">
+                  
+                  {/* Header */}
+                  <div>
+                    <h3 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-4 leading-tight">
+                      {caseStudy.title}
+                    </h3>
+                    <div className="inline-block px-3 py-1 bg-white/5 border border-white/10 rounded-md font-mono text-[10px] text-base-400 uppercase">
+                       CLIENT: {caseStudy.client}
+                    </div>
+                  </div>
 
-                   <div className="bento-surface p-6 rounded-xl border-l-4 border-l-accent-500 bg-white dark:bg-white/5 mb-8">
-                      <div className="flex items-center gap-2 mb-2 text-slate-400 font-mono text-[10px] uppercase tracking-widest">
-                        <TrendingUp size={12} /> Key_Insight
-                      </div>
-                      <p className="text-slate-900 dark:text-white font-medium italic italic-none italic-none">
-                        "{project.insight}"
-                      </p>
-                   </div>
+                  {/* Problem & Scope */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8 border-y border-white/5">
+                    <div>
+                       <span className="font-mono text-[10px] text-accent-500 uppercase tracking-widest block mb-3">01. Problem Statement</span>
+                       <p className="text-base-200 leading-relaxed font-light">{caseStudy.problem}</p>
+                    </div>
+                    <div>
+                       <span className="font-mono text-[10px] text-accent-500 uppercase tracking-widest block mb-3">02. Dataset Scope</span>
+                       <p className="text-base-200 leading-relaxed font-light">{caseStudy.scope}</p>
+                    </div>
+                  </div>
 
-                   <div className="flex items-center gap-8">
-                     <a href="#" className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b-2 border-accent-500 pb-1 hover:text-accent-600 dark:hover:text-accent-500 transition-all group/link">
-                       EXEC_REPORT() <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
-                     </a>
-                     <a href="#" className="flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                       <Database size={14} /> RAW_QUERY
-                     </a>
-                   </div>
+                  {/* Pipeline */}
+                  <div className="space-y-6">
+                    <span className="font-mono text-[10px] text-accent-500 uppercase tracking-widest block">03. Transformation Pipeline</span>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                       {caseStudy.pipeline.map((p, i) => (
+                         <div key={i} className="p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+                            <div className="flex items-center gap-2 mb-2 text-white font-bold text-xs uppercase">
+                               <CheckCircle2 size={14} className="text-accent-500" /> {p.step}
+                            </div>
+                            <p className="text-[11px] text-base-400 leading-normal">{p.detail}</p>
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+
+                  {/* Key Insights */}
+                  <div className="space-y-6">
+                    <span className="font-mono text-[10px] text-accent-500 uppercase tracking-widest block">04. Strategic Insights</span>
+                    <div className="grid grid-cols-1 gap-3">
+                       {caseStudy.insights.map((insight, i) => (
+                         <div key={i} className="flex gap-4 items-start p-4 bento-surface rounded-2xl bg-base-900/20 border border-white/5 group-hover:border-accent-500/20 transition-all">
+                            <div className="mt-1 text-accent-500">
+                               <AlertCircle size={16} />
+                            </div>
+                            <p className="text-sm text-base-200">{insight}</p>
+                         </div>
+                       ))}
+                    </div>
+                  </div>
+
+                  {/* Recommendations */}
+                  <div className="p-8 bento-surface rounded-3xl bg-accent-500/5 border border-accent-500/20">
+                     <div className="flex items-center gap-3 mb-4 text-accent-500">
+                        <TrendingUp size={20} /> <span className="font-bold uppercase tracking-tight">Impact & Recommendations</span>
+                     </div>
+                     <p className="text-base-200 font-light italic leading-relaxed">
+                        Expected Impact: Implementing these cleaned metrics in Zillow's internal BI tool would allow regional managers to identify mispriced inventory in real-time, potentially saving millions in over-valued acquisition costs while improving listing accuracy for 500k+ users.
+                     </p>
+                  </div>
+
                 </div>
 
               </div>
+              
+              {/* Background ID Watermark */}
+              <div className="absolute -right-12 -top-12 text-[180px] font-black text-white/[0.02] select-none pointer-events-none uppercase">
+                 {caseStudy.id}
+              </div>
+
             </div>
           ))}
         </div>
 
-        {/* System Footer */}
-        <div className="mt-32 pt-16 border-t border-slate-200 dark:border-white/5 text-center">
-           <div className="inline-block px-8 py-4 bento-surface rounded-full border border-slate-200 dark:border-white/10 hover:border-accent-500/50 transition-all group cursor-pointer">
-              <span className="font-mono text-sm text-slate-800 dark:text-base-100 group-hover:text-accent-500">
-                INITIATE_FULL_ARCHIVE_TRANSFER
-              </span>
+        {/* Global CTA */}
+        <div className="mt-32 p-12 rounded-[40px] bg-accent-500 text-base-950 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+           {/* Decorative Inner Glow */}
+           <div className="absolute inset-0 bg-white/10 opacity-50 pointer-events-none" />
+           
+           <div className="relative z-10 max-w-xl text-center md:text-left">
+              <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-2 text-base-950">Ready to ingest your data?</h3>
+              <p className="font-bold text-base-950/80">Let's build a custom pipeline and dashboard system for your unique business needs.</p>
            </div>
+           <a href="#contact" className="relative z-10 px-10 py-5 bg-base-950 text-white rounded-full font-bold flex items-center gap-3 hover:scale-105 transition-transform shadow-2xl">
+              INIT_CONSULTATION <ArrowRight size={20} />
+           </a>
         </div>
 
       </div>
     </section>
+  );
+}
+
+// Missing icon import helper
+function TrendingUp(props) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+      <polyline points="16 7 22 7 22 13" />
+    </svg>
   );
 }
