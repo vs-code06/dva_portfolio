@@ -38,7 +38,7 @@ export function Skills() {
              <div className="flex items-center gap-2 mb-4 text-accent-500 font-mono text-sm uppercase tracking-widest">
                <Activity size={16} /> <span>CAPABILITY_AUDIT.v4</span>
              </div>
-             <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+             <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
                Technical <br/>
                <span className="text-accent-500">Arsenal.</span>
              </h2>

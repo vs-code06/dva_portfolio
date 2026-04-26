@@ -11,7 +11,7 @@ export function Contact() {
             <div className="flex items-center gap-2 mb-6 text-accent-600 dark:text-accent-500 font-mono text-xs uppercase tracking-[0.2em]">
               <Database size={14} /> <span>INGESTION_PROTOCOL.v4</span>
             </div>
-            <h2 className="text-6xl md:text-8xl font-black tracking-tighter text-slate-900 dark:text-white uppercase leading-[0.85]">
+            <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 dark:text-white uppercase leading-none">
               Let's <span className="text-accent-600 dark:text-accent-500">Sync</span> <br/>
               Our Data.
             </h2>

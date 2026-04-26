@@ -12,7 +12,7 @@ export function About() {
              <div className="flex items-center gap-2 mb-2 text-accent-500 font-mono text-[10px] uppercase tracking-[0.3em]">
                <Search size={12} /> <span>QUERYING_ENTITY_DATA...</span>
              </div>
-             <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter">
+             <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">
                Identity <span className="text-accent-500">Trace.</span>
              </h2>
           </div>
@@ -97,7 +97,7 @@ export function About() {
                   </div>
                   <div>
                     <p className="text-[10px] font-mono text-base-400 uppercase tracking-widest mb-1">Geographic_Node</p>
-                    <p className="text-white font-bold tracking-tight">NEW DELHI, INDIA</p>
+                    <p className="text-white font-bold tracking-tight">DELHI NCR, INDIA</p>
                   </div>
                </div>
 
@@ -106,8 +106,8 @@ export function About() {
                     <Briefcase size={20} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono text-base-400 uppercase tracking-widest mb-1">Execution_Time</p>
-                    <p className="text-white font-bold tracking-tight">3+ YEARS PROFESSIONAL</p>
+                    <p className="text-[10px] font-mono text-base-400 uppercase tracking-widest mb-1">Entity_Phase</p>
+                    <p className="text-white font-bold tracking-tight">ACADEMIC EXCELLENCE</p>
                   </div>
                </div>
 

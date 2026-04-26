@@ -6,7 +6,8 @@ const caseStudies = [
     title: "US Real Estate Pipeline & Market Intelligence",
     client: "Zillow-Scale Property Analysis",
     problem: "Transforming 600,000+ rows of raw, fragmented Zillow listings into a high-integrity, analytical-ready dataset for strategic market forecasting.",
-    scope: "600k Raw Rows | 28 Raw Columns | 59,581 Final Verified Residential Records",
+    scope: "600k Raw Rows | Source: PolarTech (Kaggle) | 59,581 Final Verified Residential Records",
+    datasetLink: "https://www.kaggle.com/datasets/polartech/500000-us-homes-data-for-sale-properties",
     pipeline: [
       { step: "Extraction", detail: "Randomized 80k sample profiling with 0.1% sampling error margin." },
       { step: "Transformation", detail: "Hierarchical imputation (Tier 1-3) using median-ratio fallback logic." },
@@ -27,20 +28,27 @@ const caseStudies = [
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 relative bg-base-950 overflow-hidden">
+    <section id="projects" className="py-32 relative bg-base-950 overflow-hidden">
+      
+      {/* Cinematic Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-accent-500/5 rounded-full blur-[160px] pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="mb-20">
-          <div className="flex items-center gap-2 mb-4 text-accent-500 font-mono text-[10px] uppercase tracking-[0.3em]">
-            <Database size={12} /> <span>OUTPUT_MANIFEST // CASE_STUDIES</span>
+        <div className="mb-32 relative">
+          <div className="flex items-center gap-2 mb-6 text-accent-500 font-mono text-xs uppercase tracking-[0.4em] animate-pulse">
+            <Database size={14} /> <span>CORE_WORK_MANIFEST // HIGH_IMPACT_ANALYSIS</span>
           </div>
-          <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-6">
-            Case <span className="text-accent-500">Studies.</span>
+          <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-8">
+            Case <br/>
+            <span className="text-accent-500 glow-text">Studies.</span>
           </h2>
-          <p className="text-base-300 max-w-2xl text-lg font-light">
-            End-to-end data narratives: From raw ingestion and complex transformation to executive-level insights and BI dashboards.
-          </p>
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
+             <p className="text-base-200 max-w-xl text-xl font-light leading-relaxed">
+               Engineering end-to-end data narratives: From raw ingestion and complex transformation to executive-level intelligence.
+             </p>
+             <div className="h-px flex-1 bg-gradient-to-r from-accent-500/50 to-transparent hidden md:block" />
+          </div>
         </div>
 
         <div className="space-y-32">
@@ -111,7 +119,12 @@ export function Projects() {
                     </div>
                     <div>
                        <span className="font-mono text-[10px] text-accent-500 uppercase tracking-widest block mb-3">02. Dataset Scope</span>
-                       <p className="text-base-200 leading-relaxed font-light">{caseStudy.scope}</p>
+                       <p className="text-base-200 leading-relaxed font-light">
+                          {caseStudy.scope} 
+                          <a href={caseStudy.datasetLink} className="text-accent-500 hover:underline ml-1 inline-flex items-center gap-1">
+                             [SOURCE_LINK <ExternalLink size={10} />]
+                          </a>
+                       </p>
                     </div>
                   </div>
 

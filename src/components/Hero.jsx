@@ -28,7 +28,7 @@ export function Hero() {
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 text-slate-900 dark:text-white">
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-slate-900 dark:text-white">
           Architecting <br/>
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-accent-400 via-primary-400 to-accent-500 glow-text">
             Data Ecosystems.
@@ -55,9 +55,9 @@ export function Hero() {
           <div className="bento-surface rounded-xl p-5 border border-slate-200 dark:border-white/5">
             <div className="flex items-center justify-between mb-4">
               <Database size={18} className="text-accent-500" />
-              <span className="font-mono text-xs text-slate-700 dark:text-base-200">QUERY.SPEED</span>
+              <span className="font-mono text-xs text-slate-700 dark:text-base-200 uppercase tracking-widest">RECORDS.INGESTED</span>
             </div>
-            <div className="text-2xl font-mono mb-1 text-slate-900 dark:text-white">12.4ms</div>
+            <div className="text-2xl font-mono mb-1 text-slate-900 dark:text-white">600K+</div>
             <div className="h-10 w-full opacity-50">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={sparklineData}>
@@ -70,18 +70,18 @@ export function Hero() {
           <div className="bento-surface rounded-xl p-5 border border-slate-200 dark:border-white/5 md:-translate-y-4 shadow-xl dark:shadow-2xl dark:shadow-accent-500/10">
             <div className="flex items-center justify-between mb-4">
               <LineChart size={18} className="text-primary-500" />
-              <span className="font-mono text-xs text-slate-700 dark:text-base-200">DATA.PROCESSED</span>
+              <span className="font-mono text-xs text-slate-700 dark:text-base-200 uppercase tracking-widest">CLEANING.INTEGRITY</span>
             </div>
-            <div className="text-3xl font-mono mb-1 text-slate-900 dark:text-white">4.2TB</div>
-            <div className="text-xs font-mono text-green-600 dark:text-green-400">+18% vs last month</div>
+            <div className="text-3xl font-mono mb-1 text-slate-900 dark:text-white">100%</div>
+            <div className="text-xs font-mono text-green-600 dark:text-green-400">Zero Nulls / Infs / Zeros</div>
           </div>
 
           <div className="bento-surface rounded-xl p-5 border border-slate-200 dark:border-white/5">
             <div className="flex items-center justify-between mb-4">
               <Code2 size={18} className="text-purple-500 dark:text-purple-400" />
-              <span className="font-mono text-xs text-slate-700 dark:text-base-200">MODEL.ACCURACY</span>
+              <span className="font-mono text-xs text-slate-700 dark:text-base-200 uppercase tracking-widest">ANALYTICAL.SAMPLES</span>
             </div>
-            <div className="text-2xl font-mono mb-1 text-slate-900 dark:text-white">98.7%</div>
+            <div className="text-2xl font-mono mb-1 text-slate-900 dark:text-white">59,581</div>
             <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-3">
               <div className="bg-gradient-to-r from-accent-500 to-purple-500 h-1.5 rounded-full" style={{ width: '98.7%' }}></div>
             </div>
