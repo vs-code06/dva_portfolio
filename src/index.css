@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  
+  /* Sentinel Emerald Theme Colors */
+  --color-base-950: #060807; /* Deepest Forest Black */
+  --color-base-900: #0d1210; /* Dark Graphite with green hint */
+  --color-base-800: #1a221f;
+  --color-base-700: #2d3a35;
+  --color-base-300: #d1d5db;
+  --color-base-200: #e5e7eb;
+  --color-base-100: #f3f4f6;
+
+  /* Accents: Emerald & Mint */
+  --color-accent-400: #34d399; /* Emerald 400 */
+  --color-accent-500: #10b981; /* Emerald 500 */
+  --color-primary-400: #2dd4bf; /* Teal 400 */
+  --color-primary-500: #14b8a6; /* Teal 500 */
+  --color-primary-600: #0d9488; /* Teal 600 */
+}
+
+/* Base resets & typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base-950 text-base-100 font-sans antialiased selection:bg-accent-500/30 transition-colors duration-300;
+}
+
+/* Glowing text utility */
+.glow-text {
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.dark .glow-text {
+  text-shadow: 0 0 30px rgba(52, 211, 153, 0.5);
+}
+
+/* Glassmorphism 2.0 (Bento Surface) */
+.bento-surface {
+  @apply bg-white border border-slate-200 shadow-sm relative overflow-hidden;
+}
+
+.dark .bento-surface {
+  @apply bg-base-900/80 backdrop-blur-xl border border-white/10 shadow-2xl relative overflow-hidden;
+}
+
+/* Subtle inner glow for bento boxes */
+.bento-surface::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none;
+}
+.bento-surface:hover::before {
+  @apply opacity-100;
+}
+
+/* Custom grid background for Hero */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+body:not(.dark) .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-base-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-base-300;
+}
+
+/* Custom animations */
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes progress-glow {
+  0%, 100% { opacity: 0.3; transform: scaleX(1); }
+  50% { opacity: 0.8; transform: scaleX(1.5); }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 20s linear infinite;
+}
+
+.animate-progress-glow {
+  animation: progress-glow 2s ease-in-out infinite;
+}
